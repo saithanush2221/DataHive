@@ -1,0 +1,219 @@
+DataHive: The Ultimate Inventory & Data Management Platform
+(Because why not make it sound cool?)
+
+📝 Product Requirements Document
+🎯 1. Overview
+DataHive is a web-based inventory and data management system designed to:
+
+Store and organize any kind of data (files, records, structured info).
+
+Track and manage inventory in real time.
+
+Provide analytics and visualizations to both users and admins.
+
+Offer login & registration for secure access.
+
+Use SQLite and local storage (browser) as the data backbone.
+
+Sport a sleek UI inspired by Google Cloud Platform—clean, professional, responsive.
+
+🧑‍💼 2. User Roles
+2.1 Regular User
+Register and log in.
+
+View inventory details.
+
+Upload and manage personal data files.
+
+Visualize inventory trends and personal data usage.
+
+Download reports.
+
+2.2 Admin
+Everything a user can do.
+
+Manage all users (view, edit, deactivate).
+
+Add/update/delete any inventory items.
+
+Access platform-wide analytics (e.g., total data stored, usage by user).
+
+Export global reports.
+
+🛠️ 3. Core Features
+3.1 Authentication & Authorization
+Registration: Email + password.
+
+Login: Credential-based.
+
+Role-based access: User/Admin permissions.
+
+3.2 Inventory Management
+Create inventory items with:
+
+Name
+
+Description
+
+Quantity
+
+Category
+
+Tags
+
+Custom metadata
+
+Update stock levels.
+
+Archive/discontinue items.
+
+3.3 Data Storage & Management
+Upload files (docs, images, etc.) linked to user account.
+
+Organize files in folders.
+
+View, download, delete files.
+
+Use SQLite to store metadata (file names, ownership, timestamps).
+
+Use local storage for caching frequently accessed data (e.g., last-viewed items).
+
+3.4 Analytics & Visualizations
+Inventory Dashboards:
+
+Item counts by category.
+
+Low-stock alerts.
+
+Trends over time.
+
+Data Usage Dashboards:
+
+Storage used per user.
+
+Upload activity over time.
+
+Charts & Graphs:
+
+Bar charts, pie charts, line charts.
+
+Use open-source visualization libraries (e.g., Chart.js, D3.js).
+
+3.5 Notifications
+Success/failure messages (toasts/snackbars).
+
+Low inventory alerts for admins.
+
+🎨 4. User Interface
+Vibe: Google Cloud Platform, but make it yours.
+
+4.1 General UI Principles
+Clean, minimal, whitespace-heavy.
+
+Clear typography (Roboto or Inter).
+
+Consistent color palette (neutral + accent colors).
+
+Responsive design (desktop-first, mobile-friendly).
+
+4.2 Key Screens
+Login / Register
+
+Dashboard:
+
+Quick stats
+
+Recent activity
+
+Navigation to inventory & files
+
+Inventory Management:
+
+Table/grid of items
+
+Filter & search
+
+Add/Edit item dialogs
+
+File Management:
+
+File/folder tree
+
+Upload area with drag & drop
+
+Analytics:
+
+Charts with date selectors
+
+Admin Panel:
+
+User management table
+
+Global settings
+
+🧩 5. Technical Requirements
+5.1 Frontend
+Framework: React.js (recommendation for modern UI)
+
+State Management: Redux or Context API
+
+Styling: Tailwind CSS for clean design
+
+Visualization: Chart.js or D3.js
+
+5.2 Backend
+Local server (Node.js + Express recommended)
+
+Database: SQLite
+
+Tables:
+
+Users
+
+InventoryItems
+
+FilesMetadata
+
+ActivityLogs
+
+File Storage:
+
+Local filesystem for uploaded files
+
+Reference paths stored in DB
+
+5.3 Security
+Password hashing (bcrypt)
+
+Input validation & sanitization
+
+Role-based access checks on all API routes
+
+🧠 6. Non-Functional Requirements
+Performance: Fast load times, local caching
+
+Reliability: Resilient to local storage quota limits
+
+Usability: Simple workflows for non-technical users
+
+Scalability: Easy migration to a cloud DB later if needed
+
+📝 7. Future Enhancements (Forward-Thinking)
+Cloud storage integration (AWS S3, GCP Buckets)
+
+Multi-language support
+
+Mobile app version
+
+AI-powered inventory forecasting
+
+🎯 8. KPIs (Key Success Metrics)
+User adoption rate
+
+Number of inventory items managed
+
+Data uploaded per month
+
+Average session duration
+
+Admin satisfaction survey scores
