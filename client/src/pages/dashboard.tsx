@@ -131,21 +131,23 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="gcp-shadow">
-          <CardContent className="p-6">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <Users className="h-8 w-8 text-gcp-blue" />
+{user?.role === "admin" && (
+          <Card className="gcp-shadow">
+            <CardContent className="p-6">
+              <div className="flex items-center">
+                <div className="flex-shrink-0">
+                  <Users className="h-8 w-8 text-gcp-blue" />
+                </div>
+                <div className="ml-4">
+                  <p className="text-sm text-gcp-gray">Active Users</p>
+                  <p className="text-2xl font-semibold text-gcp-dark">
+                    {statsLoading ? "..." : stats?.activeUsers || 1}
+                  </p>
+                </div>
               </div>
-              <div className="ml-4">
-                <p className="text-sm text-gcp-gray">Active Users</p>
-                <p className="text-2xl font-semibold text-gcp-dark">
-                  {statsLoading ? "..." : stats?.activeUsers || 1}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {/* Recent Activity and Quick Actions */}

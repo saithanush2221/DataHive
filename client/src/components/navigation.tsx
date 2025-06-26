@@ -43,6 +43,7 @@ export function Navigation() {
               {navigationItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = location === item.path;
+                const isAdminItem = item.path === "/admin";
                 return (
                   <Link key={item.path} href={item.path}>
                     <Button
@@ -51,10 +52,15 @@ export function Navigation() {
                         isActive 
                           ? "text-gcp-blue border-b-2 border-gcp-blue" 
                           : "text-gcp-gray hover:text-gcp-blue"
-                      }`}
+                      } ${isAdminItem ? "bg-orange-50 hover:bg-orange-100" : ""}`}
                     >
                       <Icon className="h-4 w-4" />
                       <span>{item.label}</span>
+                      {isAdminItem && (
+                        <span className="ml-1 px-1.5 py-0.5 text-xs font-semibold bg-orange-200 text-orange-800 rounded-full">
+                          ADMIN
+                        </span>
+                      )}
                     </Button>
                   </Link>
                 );
@@ -69,9 +75,9 @@ export function Navigation() {
               </div>
               <Badge 
                 variant={user.role === "admin" ? "default" : "secondary"}
-                className={user.role === "admin" ? "bg-gcp-blue text-white" : ""}
+                className={user.role === "admin" ? "bg-orange-500 text-white hover:bg-orange-600" : ""}
               >
-                {user.role}
+                {user.role === "admin" ? "ADMIN" : "USER"}
               </Badge>
               <Avatar className="h-8 w-8">
                 <AvatarFallback className="bg-gcp-blue text-white text-sm">

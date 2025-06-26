@@ -114,6 +114,49 @@ export default function Login() {
                 </div>
               </form>
             </Form>
+
+            {/* Demo Accounts */}
+            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <h3 className="text-sm font-semibold text-gcp-dark mb-3">Demo Accounts</h3>
+              <div className="space-y-2 text-xs">
+                <div className="flex justify-between items-center p-2 bg-white rounded border">
+                  <div>
+                    <div className="font-medium text-gcp-dark">Admin Account</div>
+                    <div className="text-gcp-gray">admin@datahive.com</div>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      form.setValue("email", "admin@datahive.com");
+                      form.setValue("password", "admin123");
+                    }}
+                    className="text-xs"
+                  >
+                    Use
+                  </Button>
+                </div>
+                <div className="flex justify-between items-center p-2 bg-white rounded border">
+                  <div>
+                    <div className="font-medium text-gcp-dark">User Account</div>
+                    <div className="text-gcp-gray">john.doe@example.com</div>
+                  </div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      form.setValue("email", "john.doe@example.com");
+                      form.setValue("password", "user123");
+                    }}
+                    className="text-xs"
+                  >
+                    Use
+                  </Button>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
       </div>
