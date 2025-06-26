@@ -64,8 +64,9 @@ export class MemStorage implements IStorage {
     this.currentFileId = 1;
     this.currentActivityId = 1;
 
-    // Create default admin user
+    // Create default admin user and sample data
     this.createDefaultAdmin();
+    this.createSampleData();
   }
 
   private async createDefaultAdmin() {
@@ -80,6 +81,149 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
     };
     this.users.set(admin.id, admin);
+  }
+
+  private async createSampleData() {
+    // Add sample user
+    const hashedPassword = await bcrypt.hash("user123", 10);
+    const sampleUser: User = {
+      id: this.currentUserId++,
+      username: "jdoe",
+      email: "john.doe@example.com",
+      password: hashedPassword,
+      name: "John Doe",
+      role: "user",
+      createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), // 7 days ago
+    };
+    this.users.set(sampleUser.id, sampleUser);
+
+    // Add sample inventory items
+    const sampleItems = [
+      {
+        name: "MacBook Pro 16-inch",
+        description: "Apple MacBook Pro with M2 Pro chip, 16GB RAM, 512GB SSD",
+        quantity: 15,
+        category: "Electronics",
+        tags: ["laptop", "apple", "m2", "professional"],
+        metadata: JSON.stringify({ model: "MNWA3", warranty: "2024-12-31" }),
+        createdBy: 1,
+      },
+      {
+        name: "Office Chair - Ergonomic",
+        description: "High-quality ergonomic office chair with lumbar support",
+        quantity: 8,
+        category: "Furniture",
+        tags: ["chair", "ergonomic", "office"],
+        metadata: JSON.stringify({ color: "black", material: "mesh" }),
+        createdBy: 1,
+      },
+      {
+        name: "Wireless Mouse",
+        description: "Logitech MX Master 3S wireless mouse",
+        quantity: 25,
+        category: "Electronics",
+        tags: ["mouse", "wireless", "logitech"],
+        metadata: JSON.stringify({ color: "graphite", battery: "70-day" }),
+        createdBy: 2,
+      },
+      {
+        name: "Standing Desk",
+        description: "Height adjustable standing desk, 48x30 inches",
+        quantity: 3,
+        category: "Furniture",
+        tags: ["desk", "standing", "adjustable"],
+        metadata: JSON.stringify({ height_range: "28-48 inches", color: "white" }),
+        createdBy: 1,
+      },
+      {
+        name: "Monitor - 27 inch 4K",
+        description: "Dell UltraSharp 27-inch 4K monitor with USB-C",
+        quantity: 12,
+        category: "Electronics",
+        tags: ["monitor", "4k", "dell", "usb-c"],
+        metadata: JSON.stringify({ resolution: "3840x2160", ports: "USB-C, HDMI, DP" }),
+        createdBy: 2,
+      },
+      {
+        name: "Coffee Machine",
+        description: "Commercial grade espresso machine for office break room",
+        quantity: 1,
+        category: "Office Supplies",
+        tags: ["coffee", "espresso", "commercial"],
+        metadata: JSON.stringify({ brand: "Breville", capacity: "2L" }),
+        createdBy: 1,
+      },
+      {
+        name: "Printer Paper A4",
+        description: "High-quality white printer paper, 500 sheets per pack",
+        quantity: 45,
+        category: "Office Supplies",
+        tags: ["paper", "printer", "a4"],
+        metadata: JSON.stringify({ weight: "80gsm", brightness: "96%" }),
+        createdBy: 2,
+      },
+      {
+        name: "USB-C Hub",
+        description: "7-in-1 USB-C hub with HDMI, USB 3.0, SD card reader",
+        quantity: 18,
+        category: "Electronics",
+        tags: ["hub", "usb-c", "hdmi", "adapter"],
+        metadata: JSON.stringify({ ports: "7", compatibility: "MacBook, iPad Pro" }),
+        createdBy: 1,
+      },
+      {
+        name: "Whiteboard Markers",
+        description: "Set of 12 dry-erase markers in assorted colors",
+        quantity: 6,
+        category: "Office Supplies",
+        tags: ["markers", "whiteboard", "dry-erase"],
+        metadata: JSON.stringify({ colors: "12", tip: "chisel" }),
+        createdBy: 2,
+      },
+      {
+        name: "Desk Lamp LED",
+        description: "Adjustable LED desk lamp with touch controls",
+        quantity: 20,
+        category: "Office Supplies",
+        tags: ["lamp", "led", "adjustable", "touch"],
+        metadata: JSON.stringify({ brightness: "1000 lux", color_temp: "3000-6500K" }),
+        createdBy: 1,
+      }
+    ];
+
+    for (const itemData of sampleItems) {
+      const item: InventoryItem = {
+        ...itemData,
+        id: this.currentInventoryId++,
+        description: itemData.description || null,
+        tags: itemData.tags || null,
+        metadata: itemData.metadata || null,
+        createdBy: itemData.createdBy || null,
+        createdAt: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000), // Random date within last 30 days
+        updatedAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000),  // Random date within last 7 days
+      };
+      this.inventoryItems.set(item.id, item);
+    }
+
+    // Add some activity logs
+    const activities = [
+      { action: "create", resource: "inventory_item", resourceId: 1, details: "Created inventory item: MacBook Pro 16-inch", userId: 1 },
+      { action: "create", resource: "inventory_item", resourceId: 3, details: "Created inventory item: Wireless Mouse", userId: 2 },
+      { action: "update", resource: "inventory_item", resourceId: 2, details: "Updated inventory item: Office Chair - Ergonomic", userId: 1 },
+      { action: "create", resource: "inventory_item", resourceId: 5, details: "Created inventory item: Monitor - 27 inch 4K", userId: 2 },
+    ];
+
+    for (const activity of activities) {
+      const log: ActivityLog = {
+        ...activity,
+        id: this.currentActivityId++,
+        details: activity.details || null,
+        resourceId: activity.resourceId || null,
+        userId: activity.userId || null,
+        createdAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000),
+      };
+      this.activityLogs.set(log.id, log);
+    }
   }
 
   // User operations

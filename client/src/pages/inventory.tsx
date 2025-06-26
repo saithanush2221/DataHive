@@ -68,8 +68,8 @@ export default function Inventory() {
   const filteredItems = items?.filter((item) => {
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = !categoryFilter || item.category === categoryFilter;
-    const matchesStock = !stockFilter || 
+    const matchesCategory = !categoryFilter || categoryFilter === "all" || item.category === categoryFilter;
+    const matchesStock = !stockFilter || stockFilter === "all" ||
                         (stockFilter === "in-stock" && item.quantity > 10) ||
                         (stockFilter === "low-stock" && item.quantity <= 10 && item.quantity > 0) ||
                         (stockFilter === "out-of-stock" && item.quantity === 0);
@@ -77,7 +77,7 @@ export default function Inventory() {
     return matchesSearch && matchesCategory && matchesStock;
   }) || [];
 
-  const categories = [...new Set(items?.map(item => item.category) || [])];
+  const categories = Array.from(new Set(items?.map(item => item.category) || []));
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString();
@@ -119,7 +119,7 @@ export default function Inventory() {
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Categories</SelectItem>
+                  <SelectItem value="all">All Categories</SelectItem>
                   {categories.map((category) => (
                     <SelectItem key={category} value={category}>
                       {category}
@@ -135,7 +135,7 @@ export default function Inventory() {
                   <SelectValue placeholder="All Status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Status</SelectItem>
+                  <SelectItem value="all">All Status</SelectItem>
                   <SelectItem value="in-stock">In Stock</SelectItem>
                   <SelectItem value="low-stock">Low Stock</SelectItem>
                   <SelectItem value="out-of-stock">Out of Stock</SelectItem>

@@ -96,6 +96,12 @@ The system uses four main tables:
 ```
 Changelog:
 - June 26, 2025. Initial setup
+- June 26, 2025. Fixed SelectItem component errors and added sample data
+  - Fixed empty value props in Select components causing runtime errors
+  - Added 10 sample inventory items across different categories (Electronics, Furniture, Office Supplies)
+  - Added sample user account (john.doe@example.com / user123)
+  - Added sample activity logs for realistic data demonstration
+  - Enhanced filtering to handle "all" selections properly
 ```
 
 ## User Preferences
